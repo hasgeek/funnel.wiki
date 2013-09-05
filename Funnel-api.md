@@ -15,7 +15,7 @@ space: {} #dictionary containing datelocation, name, status, title
 E.G. `https://funnel.hasgeek.com/jsfoo2013/json`
 
 
-- https://funnel.hasgeek.com/<name>/<slug>/json - Returns details of specific proposal.
+- `https://funnel.hasgeek.com/<name>/<slug>/json` - Returns details of specific proposal.
 
 JSON contains following fields
 
