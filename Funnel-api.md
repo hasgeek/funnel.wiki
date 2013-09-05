@@ -8,22 +8,20 @@ Output Structure
 ```
 {
 sections: [], #List of dictionary containing section details like name, description, title
-proposals: [] #list of all proposal where each proposal is dictionary
+proposals: [], #list of all proposal where each proposal is dictionary
 space: {} #dictionary containing datelocation, name, status, title
 }
 ``` 
-
 E.G. `https://funnel.hasgeek.com/jsfoo2013/json`
+
 
 - https://funnel.hasgeek.com/<name>/<slug>/json - Returns details of specific proposal.
 
 JSON contains following fields
 
-```
 `links`, `proposer`, `votes_count`, `votes_groups`, `id`, `confirmed`,`requirements`,
  `title`, `section`, `votes_bydate`, `comments`, `speaker`, `objective`, `type`,
  `email`, `bio`, `description`, `votes`, `slides`, `phone`, `name`, `level`,
  `url`,`submitted`
-```
 
 E.G: `https://funnel.hasgeek.com/jsfoo2013/858-coffee-for-the-language-of-the-web/json`
