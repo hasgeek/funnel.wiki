@@ -2,8 +2,8 @@ Available API for funnel
 ------
 - `https://funnel.hasgeek.com/<name>/json` - Returns all Proposal for the event in json format.
 
-Output Structure
-===
+*Output Structure*
+
 
 ```
 {
