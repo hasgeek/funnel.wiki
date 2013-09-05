@@ -2,14 +2,14 @@ Available API for funnel
 ------
 - `https://funnel.hasgeek.com/<name>/json` - Returns all Proposal for the event in json format.
 
-Output Structure:
+Output Structure
 ----
 
 ```
 {
 sections: [], #List of dictionary containing section details like name, description, title
 proposals: [] #list of all proposal where each proposal is dictionary
-space: {} #dictionary containing `datelocation, name, status, title
+space: {} #dictionary containing datelocation, name, status, title
 }
 ``` 
 
