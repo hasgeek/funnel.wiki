@@ -4,14 +4,14 @@ Available API for funnel
 
 *Output Structure*
 
-
 ```
 {
-sections: [], #List of dictionary containing section details like name, description, title
-proposals: [], #list of all proposal where each proposal is dictionary
-space: {} #dictionary containing datelocation, name, status, title
+sections: [], List of dictionary containing section details like name, description, title
+proposals: [], list of all proposal where each proposal is dictionary
+space: {} dictionary containing datelocation, name, status, title
 }
-``` 
+```
+
 E.G. `https://funnel.hasgeek.com/jsfoo2013/json`
 
 
@@ -25,3 +25,16 @@ JSON contains following fields
  `url`,`submitted`
 
 E.G: `https://funnel.hasgeek.com/jsfoo2013/858-coffee-for-the-language-of-the-web/json`
+
+*Space Status*
+
+```
+DRAFT = 0
+SUBMISSIONS = 1
+VOTING = 2
+JURY = 3
+FEEDBACK = 4
+CLOSED = 5
+REJECTED = 6
+```
+
