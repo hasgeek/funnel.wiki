@@ -21,9 +21,10 @@ Each API endpoint supports the following operations (using the users resource as
 
 - **GET /«resource»?«query»**
 	Retrieves a JSON array of objects matching the query. The query is in querystring format, with the following supported arguments:
-	- «filters on indexed fields of the resource»
-	- **limit**: «integer»
-	- **order**: «name of range indexed field»[,{asc|desc}]
+	- «name of indexed field»=«filter_value»
+	- **expand**=«comma separated names of relations»
+	- **limit**=«integer»
+	- **order**=«name of range indexed field»[,{asc|desc}]
 
 - **GET /«resource»/«resource id»/«relation»?query**
 	Retrieves a JSON array of objects through a named relation, for examples to get the participants of an event.
