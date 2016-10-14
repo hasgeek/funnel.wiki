@@ -6,7 +6,8 @@ This is a REST API.
 
 - Endpoint
 - Operations
-- Resources
+- Funnel API resources
+- Generic models
 
 ## Endpoint
 
@@ -81,6 +82,7 @@ An event is the smallest unit of the conference that an attendee can buy a ticke
 
 - brand_id
 - edition_id
+- inventory_item_id
 - capacity
 - title
 - tagline
@@ -128,23 +130,38 @@ Slot types can be 'presentation' or 'break'.
 
 ### User
 
-- user_name
-- full_name
-- email
-- phone
+- username
+- fullname
+- tagline : Usually "«job_title» at «company»".
+- external_ids : Map of strings with keys like 'email', 'phone' and 'twitter'.
+- external_id_claims
 - location_id
 - bio : Markdown
 
+### Attendance
 
-### Attendee
+This tracks access control, whether the user has a ticket and a badge to the edition of the event. Ideally, the email that BoxOffice sends should contain a form that submits to funnel and creates these.
+
+- user_id
+- edition_id
+- order_item_id
+- sale_item_id
+- type : 'attendee', 'speaker', 'sponsor', etc
+- badge : Json object with keys like 'pubkey', 'privkey', 'printed'
+
+### Presence
+
+This is similar to a session ID for the physical world; events that we log for the user — ContactExchanges, Checkins, Beacon reads, 
 
 - user_id
 - event_id
-- order_item_id (currently this lives inside 
+- log_id
 
 ### ContactExchange
 
-- event_id
+If this is only used for logging purposes, I suggest moving this into the generic log.
+
+- presence_id
 - inviter_id → user.id
 - invitee_id → user.id
 
@@ -168,6 +185,10 @@ Slot types can be 'presentation' or 'break'.
 - value
 - comment
 
+## Generic models
+
+These resources are used by Funnel but are designed to work with a variety of apps.
+
 ### VoteTarget
 
 ### Vote
@@ -188,8 +209,33 @@ Slot types can be 'presentation' or 'break'.
 
 ### LabelSet
 
+- name
+- title
+- one_of
+
 ### Label
 
 - name
 - title
 - label_set_id
+
+Current approach: Entities that can accept labels have a 'labels' property that is a JSON map of LabelSets to Labels. The downside of this approach is the lack of a foreign key constraint.
+
+The alternative is to create LabelTarget and LabelFix tables. Entities that accept labels have label_target_id and LabelFix associates Label (and optionally LabelSet) with LabelTarget.
+
+### Locations
+
+This is the table with GeoNames data from the HasGeek API.
+
+### Log
+
+This table is just for creating unique IDs; actual data is in the log_line resource.
+
+### LogLine
+
+- log_id
+- type
+- time
+- source : android app, web site, twitter etc.
+- data
+
