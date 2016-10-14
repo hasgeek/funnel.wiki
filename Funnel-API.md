@@ -56,8 +56,7 @@ Next, there are models of the conference brands, and their annual editions.
 ### Brand
 
 - brand_id
-- logo
-- cover
+- images : Map of urls with keys 'logo', 'cover', etc.
 - colors : Map of hex colors with keys 'background', 'text', 'accent', etc.
 - website
 - admin_team_id
@@ -70,12 +69,14 @@ Cover is previously the background image.
 - brand_id
 - sale_id
 - review_team_id
+- images
+- colors
 - website
 - labels
 
 ### Event
 
-An event is the smallest unit that can be separately sold to an attendee — say Day 1 of a particular edition, or a workshop. In legacy code this is referred to as a ProposalSpace.
+An event is the smallest unit of the conference that an attendee can buy a ticket to — say Day 1 of a particular edition, or a workshop. In legacy code this is referred to as a ProposalSpace.
 
 - brand_id
 - edition_id
@@ -86,8 +87,6 @@ An event is the smallest unit that can be separately sold to an attendee — say
 - start
 - end
 - venue_id
-
-Event previously had timezone. It can be found in the event → venue → location, but perhaps denormalizing is not a bad idea.
 
 ### Proposal
 
@@ -151,6 +150,7 @@ Slot types can be 'presentation' or 'break'.
 ### FeedbackForm
 
 - event_id
+- feedback_form_version
 
 ### FeedbackTarget
 
@@ -158,12 +158,14 @@ Slot types can be 'presentation' or 'break'.
 - type
 - slot_id
 - feedback_form_id
-- vote_target_id
-- comment_target_id
 
----
+### Feedback
 
-votes and comments can be applied to a wide range of entities.
+- feedback_form_id
+- feedback_target_id
+- user_id
+- value
+- comment
 
 ### VoteTarget
 
