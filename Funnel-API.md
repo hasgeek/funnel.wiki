@@ -193,15 +193,8 @@ These resources are used by Funnel but are designed to work with a variety of ap
 
 ### Vote
 
-- entity_type
-- entity_id
-- user_type
-- auth_type
-- user_id
-- feedback_type
-- form_version
+- vote_target
 - value
-- comment
 
 ### CommentTarget
 
@@ -211,17 +204,37 @@ These resources are used by Funnel but are designed to work with a variety of ap
 
 - name
 - title
-- one_of
+- multiple
 
-### Label
+Examples: Topic, ProgrammingLanguage, TechnicalLevel, PresentationType.
+
+### LabelValue
 
 - name
 - title
 - label_set_id
 
-Current approach: Entities that can accept labels have a 'labels' property that is a JSON map of LabelSets to Labels. The downside of this approach is the lack of a foreign key constraint.
+### LabelTarget
 
-The alternative is to create LabelTarget and LabelFix tables. Entities that accept labels have label_target_id and LabelFix associates Label (and optionally LabelSet) with LabelTarget.
+- entity_type_id
+
+When an entity that accepts labels is created, the entity type is added to the newly created LabelTarget.
+
+### EntityType
+
+### EntityTypeLabelSet
+
+Represents restrictions on which LabelSets are applicable to each EntityType.
+
+- entity_type_id
+- label_set_id
+- required
+
+### Label
+
+- label_set_id
+- label_target_id
+- label_value_id
 
 ### Locations
 
